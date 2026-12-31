@@ -30,6 +30,8 @@
         "infrangible/m2-foundation": "~3.0.3",
         "magento/framework": "~103.0.6",
         "magento/module-catalog": "~104.0.6",
+        "magento/module-catalog-widget": "~100.4.6",
+        "magento/module-checkout": "~100.4.6",
         "magento/module-config": "~101.2.6",
         "magento/module-quote": "~101.2.6",
         "magento/module-theme": "~101.1.6"
