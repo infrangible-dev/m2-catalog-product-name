@@ -38,6 +38,13 @@ class Config
      */
     public function afterGetProductAttributes(\Magento\Catalog\Model\Config $subject, array $result): array
     {
-        return array_unique([...array_values($result), ...$this->nameHelper->getAttributeCodes()]);
+        $attributeCodes = [...array_values($result), ...$this->nameHelper->getAttributeCodes()];
+        $formattedNameAttributeCode = $this->nameHelper->getFormattedNameAttributeCode();
+
+        if ($formattedNameAttributeCode !== '') {
+            $attributeCodes[] = $formattedNameAttributeCode;
+        }
+
+        return array_unique($attributeCodes);
     }
 }

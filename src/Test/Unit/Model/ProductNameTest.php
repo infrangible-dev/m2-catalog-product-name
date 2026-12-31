@@ -56,6 +56,23 @@ class ProductNameTest extends TestCase
     }
 
     /**
+     * A formatted name only replaces the name in HTML.
+     *
+     * @return void
+     */
+    public function testFormattedName(): void
+    {
+        $productName = $this->createProductName();
+        $product = $this->createProduct(['formatted_name' => 'Dry <em>yeast</em>', 'size' => '1 l']);
+
+        $this->assertSame('Dry yeast 1 l', $productName->getText($product, 'Dry yeast'));
+        $this->assertSame(
+            'Dry <em>yeast</em> <span class="product-name-suffix">1 l</span>',
+            $productName->getHtml($product, 'Dry yeast')
+        );
+    }
+
+    /**
      * Creates the class with a bold brand before and a size after the name.
      *
      * @return ProductName
@@ -64,6 +81,7 @@ class ProductNameTest extends TestCase
     {
         $nameHelper = $this->createStub(Data::class);
         $nameHelper->method('getAttributeCode')->willReturnMap([[Data::PREFIX, 'brand'], [Data::SUFFIX, 'size']]);
+        $nameHelper->method('getFormattedNameAttributeCode')->willReturn('formatted_name');
         $nameHelper->method('isBold')->willReturnMap([[Data::PREFIX, true], [Data::SUFFIX, false]]);
 
         $attributeHelper = $this->createStub(Attribute::class);
@@ -74,7 +92,8 @@ class ProductNameTest extends TestCase
 
         $escaper = $this->createStub(Escaper::class);
         $escaper->method('escapeHtml')->willReturnCallback(
-            static fn (string $text): string => str_replace(['&', '<'], ['&amp;', '&lt;'], $text)
+            static fn (string $text, ?array $allowedTags = null): string => $allowedTags === null ?
+                str_replace(['&', '<'], ['&amp;', '&lt;'], $text) : $text
         );
 
         return new ProductName($nameHelper, $attributeHelper, $escaper, new Variables());
