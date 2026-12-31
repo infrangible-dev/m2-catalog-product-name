@@ -15,4 +15,19 @@
     <type name="Magento\Theme\Block\Html\Title">
         <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Theme\Block\Html\Title"/>
     </type>
+    <type name="Magento\Catalog\Block\Product\ProductList\Related">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Framework\View\Element\ProductList"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\ProductList\Upsell">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Framework\View\Element\ProductList"/>
+    </type>
+    <type name="Magento\Catalog\Block\Product\NewProduct">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Framework\View\Element\ProductList"/>
+    </type>
+    <type name="Magento\CatalogWidget\Block\Product\ProductsList">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Framework\View\Element\ProductList"/>
+    </type>
+    <type name="Magento\Checkout\Block\Cart\Crosssell">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Framework\View\Element\ProductList"/>
+    </type>
 </config>

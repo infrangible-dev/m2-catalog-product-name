@@ -5,7 +5,7 @@ package after it: "**Brand** Flour 5 kg". The name itself is not changed, so it 
 
 ## Where the name is extended
 
-- In product lists: categories, search results, related products and widgets.
+- In product lists: categories, search results, related products, up-sells, cross-sells and widgets.
 - In the heading of the product page.
 - In the cart, the checkout, orders and their emails. This can be turned off. Orders keep the name that the product had
   when it was ordered.
