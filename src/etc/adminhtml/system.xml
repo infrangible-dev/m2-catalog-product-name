@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_catalogproductname" translate="label" type="text" sortOrder="1260" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Product Name</label>
+            <tab>infrangible</tab>
+            <resource>Infrangible_CatalogProductName::config_infrangible_catalogproductname</resource>
+            <group id="prefix" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Before the Name</label>
+                <field id="attribute_code" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Attribute</label>
+                    <comment>For example the brand.</comment>
+                    <source_model>Infrangible\Core\Model\Config\Source\Attribute\ProductAttributeCode</source_model>
+                </field>
+                <field id="bold" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bold</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="suffix" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>After the Name</label>
+                <field id="attribute_code" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Attribute</label>
+                    <comment>For example the size of the package.</comment>
+                    <source_model>Infrangible\Core\Model\Config\Source\Attribute\ProductAttributeCode</source_model>
+                </field>
+                <field id="bold" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Bold</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="general" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="cart" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>In the Cart and in Orders</label>
+                    <comment>Orders keep the name that the product had when it was ordered.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
