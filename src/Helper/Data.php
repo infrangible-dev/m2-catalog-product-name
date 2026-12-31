@@ -47,7 +47,19 @@ class Data
     }
 
     /**
-     * Returns the codes of the used attributes.
+     * Returns the code of the attribute with the formatted name.
+     *
+     * @return string an empty string without attribute
+     */
+    public function getFormattedNameAttributeCode(): string
+    {
+        return $this->variables->stringValueOrDefault(
+            $this->storeHelper->getStoreConfig(self::CONFIG_PATH . 'general/formatted_name', '')
+        );
+    }
+
+    /**
+     * Returns the codes of the attributes before and after the name.
      *
      * @return string[]
      */

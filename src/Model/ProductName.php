@@ -22,6 +22,9 @@ use Magento\Framework\Exception\LocalizedException;
  */
 class ProductName
 {
+    /** The HTML tags of a formatted name. */
+    private const ALLOWED_TAGS = ['b', 'br', 'em', 'i', 'small', 'span', 'strong', 'sub', 'sup'];
+
     /**
      * @param Data $nameHelper
      * @param Attribute $attributeHelper
@@ -52,7 +55,7 @@ class ProductName
     }
 
     /**
-     * Returns the name with the additions as HTML.
+     * Returns the name with the additions as HTML. A formatted name replaces the name.
      *
      * @param Product $product
      * @param string $nameHtml escaped name
@@ -63,11 +66,29 @@ class ProductName
     {
         $parts = [
             $this->getAdditionHtml($product, Data::PREFIX),
-            $nameHtml,
+            $this->getFormattedNameHtml($product) ?? $nameHtml,
             $this->getAdditionHtml($product, Data::SUFFIX)
         ];
 
         return implode(' ', array_filter($parts, static fn (string $part): bool => $part !== ''));
+    }
+
+    /**
+     * Returns the formatted name with the allowed HTML tags.
+     *
+     * @param Product $product
+     *
+     * @return string|null null without formatted name
+     */
+    private function getFormattedNameHtml(Product $product): ?string
+    {
+        $attributeCode = $this->nameHelper->getFormattedNameAttributeCode();
+
+        $name = $attributeCode === '' ? '' :
+            trim($this->variables->stringValueOrDefault($product->getData($attributeCode)));
+
+        return $name === '' ? null :
+            $this->variables->stringValueOrDefault($this->escaper->escapeHtml($name, self::ALLOWED_TAGS));
     }
 
     /**

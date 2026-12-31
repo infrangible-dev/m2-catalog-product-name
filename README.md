@@ -18,7 +18,18 @@ Stores > Configuration > Infrangible Solutions > Product Name, per store view:
 
 - **Before the Name** and **After the Name**: the attribute and whether its value is bold. Attributes with options show
   their labels. Without attribute, nothing is added.
+- **Formatted Name**: a text attribute that contains the name with simple HTML, see below. Empty by default.
 - **In the Cart and in Orders**: on by default.
+
+## Formatted names
+
+Some names need formatting, for example italic plant names, H<sub>2</sub>O or a line break. HTML in the name itself
+would appear as text in the cart, in emails and in the page title. Instead, create a text attribute for the formatted
+name and select it in the settings.
+
+Products with a value show it in lists and in the heading of the product page. Everywhere else, and for products without
+a value, the normal name is used. The tags `b`, `br`, `em`, `i`, `small`, `span`, `strong`, `sub` and `sup` are allowed.
+All other HTML is removed or shown as text.
 
 With the flat catalog, the attributes need the setting "Used in Product Listing" to appear in lists.
 
