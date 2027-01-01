@@ -2,7 +2,7 @@
     "name": "infrangible/m2-catalog-product-name",
     "description": "Shows the brand or other attributes before and after the name of products, in lists, on the product page, in the cart and in orders.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": "MIT",
     "keywords": [
         "Magento",

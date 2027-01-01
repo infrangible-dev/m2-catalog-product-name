@@ -12,4 +12,10 @@
     <type name="Magento\Quote\Model\Quote\Item">
         <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Quote\Model\Quote\Item"/>
     </type>
+    <type name="Magento\Checkout\Block\Cart\Item\Renderer">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Checkout\Block\Cart\Item\Renderer"/>
+    </type>
+    <type name="Magento\Checkout\CustomerData\AbstractItem">
+        <plugin name="infrangible_catalogproductname" type="Infrangible\CatalogProductName\Plugin\Checkout\CustomerData\AbstractItem"/>
+    </type>
 </config>
